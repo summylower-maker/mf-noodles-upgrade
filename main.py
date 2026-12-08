@@ -16,6 +16,9 @@ def output_dir() -> Path:
 
 def main() -> int:
     sentence = ENTRY.read_text(encoding="utf-8")
+    if not sentence.strip():
+        print("entry.txt is empty, nothing to deliver", file=sys.stderr)
+        return 1
     dest = output_dir()
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "entry.txt").write_text(sentence, encoding="utf-8")
